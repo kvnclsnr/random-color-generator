@@ -1,0 +1,158 @@
+:root {
+    /* TEXT */
+    --text-primary: #FFFFFFE8;
+    --text-secondary: #FFFFFF80;
+    
+    /* SURFACE */
+    --surface1: #000000D0;
+    --surface2: #000000A0;
+    --surface3: #00000080;
+    
+    /* BORDER */
+    --border1: #00000060;
+    --border2: #00000040;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Outfit";
+    display: flex;
+}
+
+body, h1, p, button {
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+h1, p {
+    line-height: 1;
+}
+
+.background {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    transition: background-color 0.25s ease;
+}
+
+.background::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(#00000000, #00000040);
+    display: block;
+    position: absolute;
+    z-index: 10;
+}
+
+.wrapper {
+    background: linear-gradient(165deg, var(--surface2), var(--surface1));
+    border: 2px solid var(--border1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 3rem;
+    border-radius: 2rem;
+    z-index: 20;
+}
+
+/* WRAPPER CONTENT */
+
+.color-code {
+    color: var(--text-primary);
+    font-size: 3.5rem;
+    font-weight: 850;
+    height: 3.5rem;
+    width: 20rem;
+    text-align: center;
+    
+    transition: transform 0.25s ease;
+}
+
+.wrapper > p {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.generator-button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    margin-top: 2rem;
+    font-family: "Outfit";
+    background-color: var(--surface3);
+    border: 2px solid var(--border2);
+    border-radius: 1.5rem;
+    will-change: transform;
+    cursor: pointer;
+    
+    transition: transform 0.25s ease;
+}
+
+.gen-img {
+    height: 1.5rem;
+    width: 1.5rem;
+    
+    transition: transform 0.25s ease;
+}
+
+.generator-button > p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* HOVER */
+
+.generator-button:hover {
+    transform: scale(1);
+}
+
+.generator-button:hover > .gen-img {
+    transform: rotate(180deg);
+}
+
+/* ANIMATIONS */
+
+.rotate {
+    animation: rotate 0.5s ease forwards;
+}
+
+.press {
+    animation: press 0.5s ease;
+}
+
+.change {
+    animation: change 0.5s ease;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes press {
+    50% {
+        transform: scale(0.95);
+    }
+}
+
+@keyframes change {
+    50% {
+        transform: scaleY(0);
+    }
+    
+    100% {
+        transform: scaleY(1);
+    }
+}
